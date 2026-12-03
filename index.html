@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlucoVision AI Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>__CSS__</style>
+</head>
+<body>
+<div class="gv-shell">
+  <header class="gv-header">
+    <div class="header-left">
+      <div class="mini-mark">GV</div>
+      <div><div class="brand-word">GlucoVision <span>AI</span></div><div class="brand-caption">YOUR HEALTH, IN CLEARER FOCUS</div></div>
+    </div>
+    <div class="header-right">
+      <div class="updated-label"><span class="live-dot"></span> Updated __UPDATED__</div>
+      <div class="avatar">GV</div>
+    </div>
+  </header>
+
+  <section class="welcome-row">
+    <div><div class="eyebrow">PERSONAL OVERVIEW</div><h1>Your glucose, in focus.</h1>
+      <p class="muted">A calm, clear view of your readings and research forecasts.</p></div>
+    <div class="demo-chip">● &nbsp; RESEARCH DASHBOARD</div>
+  </section>
+
+  <section class="overview-grid">
+    <article class="panel glucose-panel">
+      <div class="panel-top"><div><div class="eyebrow">CURRENT GLUCOSE</div><div class="subtle">Latest available reading</div></div><div class="icon-bubble teal">⌁</div></div>
+      <div class="glucose-number"><span id="current-glucose">--</span><small>mg/dL</small></div>
+      <div class="status-line" id="current-status">Loading status</div>
+      <div class="chart-wrap"><canvas id="glucoseChart"></canvas></div>
+      <div class="chart-legend"><span><i class="legend-dot teal-dot"></i> Glucose</span><span><i class="legend-dot band-dot"></i> Reference band 70–180</span></div>
+    </article>
+
+    <article class="panel range-panel">
+      <div class="panel-top"><div><div class="eyebrow">TIME IN RANGE</div><div class="subtle">Readings within 70–180 mg/dL</div></div><div class="icon-bubble blue">◷</div></div>
+      <div class="ring-area"><div class="ring" id="range-ring"><div><strong id="tir-value">--%</strong><small>IN RANGE</small></div></div></div>
+      <div class="range-bottom"><div><strong id="reading-count">--</strong><span>Readings analysed</span></div><div><strong id="mean-value">--</strong><span>Mean mg/dL</span></div></div>
+    </article>
+  </section>
+
+  <section class="section-head"><div><div class="eyebrow">PREDICTIVE INSIGHTS</div><h2>Forecast outlook</h2></div><div class="model-chip" id="model-chip">MODEL</div></section>
+  <section class="forecast-grid">
+    <article class="forecast-card forecast-blue">
+      <div class="forecast-label">30-MINUTE FORECAST <span>↗</span></div>
+      <div class="forecast-value"><strong id="forecast-30">--</strong><small>mg/dL</small></div>
+      <div class="forecast-status" id="forecast-30-status">Model estimate</div>
+      <div class="forecast-foot"><span>RMSE</span><b id="rmse-30">--</b><span>MAE</span><b id="mae-30">--</b></div>
+    </article>
+    <article class="forecast-card forecast-pink">
+      <div class="forecast-label">60-MINUTE FORECAST <span>↗</span></div>
+      <div class="forecast-value"><strong id="forecast-60">--</strong><small>mg/dL</small></div>
+      <div class="forecast-status" id="forecast-60-status">Model estimate</div>
+      <div class="forecast-foot"><span>RMSE</span><b id="rmse-60">--</b><span>MAE</span><b id="mae-60">--</b></div>
+    </article>
+    <article class="insight-card">
+      <div class="insight-icon">✦</div><div class="eyebrow">GLUCOSE SNAPSHOT</div>
+      <h3>Patterns over time</h3>
+      <p>Use your uploaded CGM history to explore trends. Forecasts are generated from the selected model and available inputs.</p>
+      <div class="snapshot-line"><span>Estimated GMI</span><strong id="gmi-value">--%</strong></div>
+    </article>
+  </section>
+
+  <section class="section-head"><div><div class="eyebrow">MODEL TRANSPARENCY</div><h2>What influences the forecast?</h2></div><div class="model-chip">FEATURE IMPORTANCE</div></section>
+  <section class="panel feature-panel">
+    <div class="feature-intro"><div class="icon-bubble violet">✧</div><div><strong>Top model features</strong><p class="subtle">Relative feature importance from the selected tree-based model. Importance does not imply causation.</p></div></div>
+    <div id="feature-list" class="feature-list"><div class="empty-state">Feature importance will appear here when available for the selected model.</div></div>
+  </section>
+
+  <section class="safety-note"><div class="safety-icon">ⓘ</div><div><strong>Research prototype only</strong><p>This dashboard is not a medical device. Predictions and alerts must not be used to make insulin, food or treatment decisions. Follow your clinician's care plan and prescribed monitoring method.</p></div></section>
+  <footer>GLUCOVISION AI <span>·</span> VVIT · DEPARTMENT OF ARTIFICIAL INTELLIGENCE & MACHINE LEARNING</footer>
+</div>
+
+<script id="dashboard-data" type="application/json">__DASHBOARD_DATA__</script>
+<script>__APP_SCRIPT__</script>
+</body>
+</html>
