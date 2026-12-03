@@ -103,3 +103,142 @@ small, .stCaption, [data-testid="stCaptionContainer"] * { color:var(--muted) !im
 .safety-note {display:flex;gap:12px;background:rgba(234,184,104,.07);border:1px solid rgba(234,184,104,.15);border-radius:16px;padding:14px 16px;margin-top:20px;}.safety-icon {color:#e6bd7c;font-size:17px;}.safety-note strong {font-size:10px;color:#e8d1a6;}.safety-note p {font-size:9px;line-height:1.55;color:#b9b1a3;margin:4px 0 0;}
 .gv-shell footer {text-align:center;color:#777a8b;font-size:8px;letter-spacing:1.3px;padding:24px 0 3px;}.gv-shell footer span {color:#a18bd5;padding:0 5px;}
 @media(max-width:760px) { .gv-shell{padding:16px 12px;border-radius:16px}.overview-grid{grid-template-columns:1fr}.forecast-grid{grid-template-columns:1fr}.welcome-row{align-items:flex-start;flex-direction:column}.demo-chip{display:none}.chart-wrap{height:165px}.feature-row{grid-template-columns:105px 1fr 38px;gap:8px}.gv-header{padding-bottom:16px}.updated-label{font-size:8px} }
+
+
+/* ==========================================
+   GLUCOVISION AI — RESPONSIVE OVERFLOW FIX
+   ========================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow-x: hidden !important;
+}
+
+.gv-shell {
+    width: 100% !important;
+    max-width: 1190px !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    padding: clamp(14px, 3vw, 36px) !important;
+    overflow: hidden !important;
+}
+
+.overview-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.85fr) !important;
+    gap: 20px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.overview-grid > *,
+.forecast-grid > *,
+.feature-panel,
+.glucose-panel,
+.range-panel {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
+.chart-wrap {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: 280px !important;
+}
+
+.chart-wrap canvas {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.forecast-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.forecast-card,
+.insight-card {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+}
+
+.feature-list,
+.feature-row,
+.feature-track {
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+
+.feature-row {
+    display: grid !important;
+    grid-template-columns: minmax(90px, 0.7fr) minmax(0, 2fr) 55px !important;
+    gap: 12px !important;
+    align-items: center !important;
+}
+
+.feature-track {
+    overflow: hidden !important;
+}
+
+img,
+canvas,
+svg {
+    max-width: 100%;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .overview-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .forecast-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .insight-card {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .gv-shell {
+        padding: 14px !important;
+    }
+
+    .overview-grid,
+    .forecast-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .insight-card {
+        grid-column: auto;
+    }
+
+    .chart-wrap {
+        height: 230px !important;
+    }
+
+    .feature-row {
+        grid-template-columns: minmax(75px, 1fr) minmax(0, 1.5fr) 45px !important;
+        gap: 7px !important;
+    }
+}
